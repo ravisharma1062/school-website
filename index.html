@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evergreen International Academy</title>
+    <meta name="description" content="Evergreen International Academy - Fostering excellence and compassion. Welcome to our school portal.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">Evergreen <span class="fw-light">Academy</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-route="home" class="active">Home</a></li>
+                <li><a href="#" data-route="info">Public Info</a></li>
+                <li><a href="#" data-route="portal" class="btn btn-primary btn-sm">Parent Portal</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        <!-- Content will be injected here via app.js depending on the route -->
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Evergreen Academy</h3>
+                <p>Building future leaders since 1995. Excellence, curiosity, and compassion.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" data-route="home">Home</a></li>
+                    <li><a href="#" data-route="info">Admissions</a></li>
+                    <li><a href="#" data-route="portal">Parent Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-col" id="footer-contact">
+                <h3>Contact Us</h3>
+                <!-- Injected via JS -->
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Evergreen International Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Templates -->
+    <template id="tpl-home">
+        <section class="hero glass-hero">
+            <div class="hero-content fade-in-up">
+                <div class="badge">Admissions Open 2026-2027</div>
+                <h1 class="hero-title">Empowering the minds of tomorrow.</h1>
+                <p class="hero-subtitle">A vibrant community dedicated to holistic education, innovation, and character development.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-lg" onclick="navigate('info')">Explore Programs</button>
+                    <button class="btn btn-outline btn-lg" onclick="navigate('portal')">Login to Portal</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-notices-section wrapper fade-in">
+            <div class="section-header">
+                <h2>Latest Updates</h2>
+                <div class="line"></div>
+            </div>
+            <div class="notices-grid" id="home-notices">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </template>
+
+    <template id="tpl-info">
+        <div class="page-header">
+            <div class="wrapper">
+                <h1>Public Information</h1>
+                <p>Everything you need to know about our vibrant school community.</p>
+            </div>
+        </div>
+        <div class="wrapper page-content">
+            <div class="info-grid">
+                <div class="info-main">
+                    <section class="content-card animated-card">
+                        <h2>About Us</h2>
+                        <p id="about-text">Loading...</p>
+                    </section>
+                    
+                    <section class="content-card animated-card" style="margin-top: 2rem;">
+                        <h2>Upcoming Events</h2>
+                        <div class="events-list" id="events-list">
+                            <!-- Injected via JS -->
+                        </div>
+                    </section>
+                </div>
+                
+                <aside class="info-sidebar">
+                    <div class="content-card animated-card subtle-card">
+                        <h3>General Notices</h3>
+                        <ul class="sidebar-notices" id="sidebar-notices">
+                            <!-- Injected via JS -->
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-portal">
+        <div class="portal-layout">
+            <div class="portal-sidebar glass-panel fade-in-left">
+                <div class="portal-user">
+                    <div class="avatar">PD</div>
+                    <div class="user-details">
+                        <h4>Parent Dashboard</h4>
+                        <span>Welcome back</span>
+                    </div>
+                </div>
+                <nav class="portal-nav">
+                    <a href="#" class="active"><i class="icon">✉️</i> Messages</a>
+                    <a href="#"><i class="icon">📊</i> Grades</a>
+                    <a href="#"><i class="icon">📅</i> Attendance</a>
+                    <a href="#"><i class="icon">💳</i> Fees</a>
+                </nav>
+            </div>
+            <div class="portal-main fade-in-up">
+                <header class="portal-header glass-panel">
+                    <h2>Communication Center</h2>
+                    <button class="btn btn-primary" onclick="window.app.toggleNewMessage()">+ New Message</button>
+                </header>
+                
+                <div class="portal-content">
+                    <div id="new-message-form" class="glass-panel message-form hidden">
+                        <h3>Send message to School/Teachers</h3>
+                        <form onsubmit="window.app.sendMessage(event)">
+                            <div class="form-group">
+                                <label>To</label>
+                                <select id="msg-to" required>
+                                    <option value="Admin">Administration</option>
+                                    <option value="Mrs. Smith (Math)">Mrs. Smith (Math)</option>
+                                    <option value="Mr. Johnson (Science)">Mr. Johnson (Science)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <input type="text" id="msg-subject" required placeholder="What is this regarding?">
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea id="msg-content" rows="4" required placeholder="Type your message here..."></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" onclick="window.app.toggleNewMessage()">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="messages-list" id="messages-list">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
